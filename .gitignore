@@ -1,0 +1,17 @@
+# telegram session credentials
+*.zip
+*_tdata.zip
+tdata/
+*.session
+*.txt
+!requirements.txt
+out/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# os / editor
+.DS_Store
