@@ -8,6 +8,7 @@ from pathlib import Path
 from .authkey import convert_auth_key_to_string_session
 from .constants import DEFAULT_WORKERS
 from .models import AuthKeyConfig, ConversionResult
+from .session import convert_session_file
 from .tdata import convert_tdata_batch
 
 __all__ = ['TelethonSessionConverter']
@@ -49,5 +50,10 @@ class TelethonSessionConverter:
     def from_auth_key(self, auth_key_hex: str, dc_id: int, output_path: str | Path | None = None) -> str:
         config = AuthKeyConfig(auth_key_hex = auth_key_hex, dc_id = dc_id)
         string_session = asyncio.run(convert_auth_key_to_string_session(config))
+        _write_output(string_session, Path(output_path) if output_path is not None else None)
+        return string_session
+
+    def from_session_file(self, session_path: str | Path, output_path: str | Path | None = None) -> str:
+        string_session = convert_session_file(session_path)
         _write_output(string_session, Path(output_path) if output_path is not None else None)
         return string_session
